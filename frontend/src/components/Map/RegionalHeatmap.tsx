@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
-import HeatmapLayer from 'react-leaflet-heatmap-layer-v3';
+import { HeatmapLayer } from 'react-leaflet-heatmap-layer-v3';
 import 'leaflet/dist/leaflet.css';
 
 interface HeatmapDataPoint {

@@ -26,19 +26,21 @@ export const getSymptomHeatmap = async (req: Request, res: Response): Promise<vo
       .lean();
 
     // Map to a more compact format for the heatmap layer: [lat, lng, intensity]
-    const heatmapPoints = data.map(c => {
-      let intensity = 0.4; // Base intensity
-      if (c.riskScore === 'Red') intensity = 1.0;
-      else if (c.riskScore === 'Yellow') intensity = 0.7;
+    const heatmapPoints = data
+      .filter(c => c.location && c.location.coordinates)
+      .map(c => {
+        let intensity = 0.4; // Base intensity
+        if (c.riskScore === 'Red') intensity = 1.0;
+        else if (c.riskScore === 'Yellow') intensity = 0.7;
 
-      return {
-        lat: c.location.coordinates[1],
-        lng: c.location.coordinates[0],
-        intensity,
-        symptom: c.symptoms.substring(0, 50) + '...',
-        date: c.createdAt
-      };
-    });
+        return {
+          lat: c.location!.coordinates[1],
+          lng: c.location!.coordinates[0],
+          intensity,
+          symptom: c.symptoms.substring(0, 50) + '...',
+          date: c.createdAt
+        };
+      });
 
     res.json(heatmapPoints);
   } catch (error) {

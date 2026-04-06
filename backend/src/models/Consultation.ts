@@ -31,6 +31,10 @@ export interface IConsultation extends Document {
     pdfUrl?: string;
     issuedAt: Date;
   };
+  location?: {
+    type: string;
+    coordinates: number[];
+  };
   cost?: number;
   costType?: 'Free' | 'Subsidy' | 'Standard';
   createdAt: Date;

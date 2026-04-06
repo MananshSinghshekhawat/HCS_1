@@ -193,7 +193,7 @@ const AdminDashboard = () => {
                         contentStyle={{ borderRadius: '12px', border: '1px solid #e5e7eb', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}
                       />
                       <Bar dataKey="count" radius={[8, 8, 8, 8]}>
-                         {specialtyTrends.map((entry, index) => (
+                         {specialtyTrends.map((_, index) => (
                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                          ))}
                       </Bar>

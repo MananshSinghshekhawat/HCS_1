@@ -13,7 +13,7 @@ cornerstoneWADOImageLoader.external.dicomParser = dicomParser;
 // Fallback configuration for Vite without Web Workers to avoid deployment headaches for a 'Lite' viewer
 // For full production, web workers should be fully configured in Vite public dir.
 cornerstoneWADOImageLoader.configure({
-    beforeSend: function(xhr: any) {
+    beforeSend: function(_xhr: any) {
         // Add custom headers here if needed
     }
 });
